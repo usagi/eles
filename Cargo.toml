@@ -1,18 +1,21 @@
 [package]
 name = "eles"
-description = "ELES; Extensible Logical Expression Solver"
+version = "2.0.0"
+edition = "2024"
+rust-version = "1.100.1"
 authors = ["USAGI.NETWORK / Usagi Ito <the@usagi.network>"]
-categories = ["parsing"]
-keywords = ["logical", "expression", "extensible", "parser", "text"]
+description = "ELES: Zero-dependency, no_std Extensible Logical Expression Solver & pre-compilable short-circuit boolean AST engine."
 documentation = "https://docs.rs/eles/"
 repository = "https://github.com/usagi/eles"
-version = "1.0.0"
-edition = "2021"
+readme = "README.md"
 license = "MIT"
-
-[dependencies]
-anyhow = "1.0.57"
+keywords = ["logical", "expression", "extensible", "parser", "query"]
+categories = ["parsing", "no-std"]
+exclude = [".github/*"]
 
 [dev-dependencies]
-regex = "1.5.5"
-once_cell = "1.10.0"
+anyhow = "1.0"
+regex = "1.12"
+
+[lints.rust]
+unsafe_code = "forbid"

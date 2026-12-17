@@ -1,35 +1,19 @@
-use anyhow::Result;
-use eles::{
- solve_with,
- ElesOption
-};
+use eles::{ElesOption, solve_infallible_with};
 
-fn your_parser(input: &str) -> Result<bool>
-{
- match input
- {
-  "🆗" | "🍣" | "🍵" => Ok(true),
-  _ => Ok(false)
- }
+fn your_parser(input: &str) -> bool {
+	matches!(input, "🆗" | "🍣" | "🍵")
 }
 
-fn main()
-{
- let args = std::env::args().collect::<Vec<_>>();
- match args.len()
- {
-  1 =>
-  {
-   println!("Usage: {} <your input>", args[0]);
-   println!("\teg.: {} \"[ 🆗 or 🆖 ] ⚖️ [ 🍣 and 🍵 or 🙅‍♀️ ☕ ]\"", args[0]);
-   println!("\n\tand more complexed inputs and implement with your syntax parser.😃");
-  },
-  _ =>
-  {
-   let your_user_input = &args[1..].join(" ");
-   let your_customized_logical_operation_tokens = ElesOption::new("[", "]", "and", "or", "⚖️", "🙅‍♀️", " ");
-   let r = solve_with(&your_user_input, your_parser, your_customized_logical_operation_tokens);
-   println!("{:?}", r);
-  }
- }
+fn main() {
+	let args: Vec<String> = std::env::args().collect();
+	if args.len() == 1 {
+		println!("Usage: {} <your input>", args[0]);
+		println!("\teg.: {} \"[ 🆗 or 🆖 ] ⚖️ [ 🍣 and 🍵 or 🙅‍♀️ ☕ ]\"", args[0]);
+		println!("\n\tand more complex inputs implemented with your syntax parser.😃");
+	} else {
+		let your_user_input = args[1..].join(" ");
+		let your_customized_logical_operation_tokens = ElesOption::new("[", "]", "and", "or", "⚖️", "🙅‍♀️", " ");
+		let r = solve_infallible_with(&your_user_input, your_parser, your_customized_logical_operation_tokens);
+		println!("{r:?}");
+	}
 }
